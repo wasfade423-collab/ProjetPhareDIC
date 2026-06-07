@@ -38,10 +38,20 @@ class Model
             $table = [];
             $id = 0;
             foreach ($result as $row) {
-                $table[$id] = $row;
+                $table[] = $row;
                 $id++;
             }
             return $table;
+        }
+    }
+    public function isAdmin($tab)
+    {
+        $infos = json_decode(file_get_contents("model/admin.json"), true);
+
+        if ($infos["username"] == $tab["username"] && $infos["password"] == $tab["password"]) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

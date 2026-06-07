@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulaire d'inscription</title>
+    <title>Ajoutez un Projet Phare</title>
+    <link rel="icon" type="image/webp" href="vue/logo.webp" />
     <link rel="stylesheet" href="vue/style.css">
     <style>
 
@@ -52,7 +53,7 @@
             </label>
             <label>
                 <span>Atelier de Cyber-Sécurité</span>
-                <input type="checkbox" name="ateliers[]" value="Atelier de Cyber-Sécurité " id="" <?= is_array(@$ateliers) && in_array("Atelier de Cyber-Sécurité", @$ateliers) ? "checked" : "" ?>>
+                <input type="checkbox" name="ateliers[]" value="Atelier de Cyber-Sécurité" id="" <?= is_array(@$ateliers) && in_array("Atelier de Cyber-Sécurité", @$ateliers) ? "checked" : "" ?>>
             </label>
             <span class="error-msg"><?= @$errors["ateliers"] ?></span>
 
@@ -79,7 +80,7 @@
 
         <div class="container-buttons">
             <button type="submit" class="btn-submit">Envoyer</button>
-            <a href="index.php?action=list" class="btn-list">Voir la liste</a>
+            <a href="index.php?action=login" class="btn-list">Voir la liste</a>
         </div>
 
     </form>

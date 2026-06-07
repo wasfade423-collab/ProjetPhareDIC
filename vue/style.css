@@ -1,7 +1,17 @@
+:root {
+    --primary-blue: #0a4b93;       
+    --accent-blue: #0066cc;        
+    --light-blue-bg: #f4f7fc;     
+    --ice-blue: #e6f0fa;           
+    --border-blue: #ccdbe8;       
+    --text-dark: #1e293b;        
+    --text-muted: #64748b;         
+}
+
 body {
     font-family: 'Ubuntu', 'Segoe UI', Roboto, sans-serif;
-    background-color: #fbf9f1;
-    color: #2c3e50;
+    background-color: var(--light-blue-bg);
+    color: var(--text-dark);
     margin: 0;
     padding: 50px 20px;
     display: flex;
@@ -11,7 +21,7 @@ body {
 }
 
 h2 {
-    color: #e67e22;
+    color: var(--primary-blue);
     font-size: 1.8rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -25,13 +35,13 @@ form {
     padding: 40px;
     width: 100%;
     max-width: 580px;
-    border: 2px solid #f39c12;
+    border: 2px solid var(--primary-blue);
     border-radius: 20px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 22px;
-    box-shadow: 0 8px 24px rgba(243, 156, 18, 0.08);
+    box-shadow: 0 8px 24px rgba(10, 75, 147, 0.08);
 }
 
 form div {
@@ -56,21 +66,21 @@ input[type="file"],
 select,
 textarea {
     padding: 12px 14px;
-    border: 2px solid #ebdcb9;
-    background-color: #fffdf9;
+    border: 2px solid var(--border-blue);
+    background-color: #fcfdfe;
     font-size: 0.95rem;
-    color: #2c3e50;
+    color: var(--text-dark);
     width: 100%;
     box-sizing: border-box;
     border-radius: 10px;
     transition: all 0.2s ease;
 }
 
-input:focus {
+input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #e67e22;
+    border-color: var(--accent-blue);
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.15);
 }
 
 form div:has(input[type="radio"]),
@@ -79,8 +89,8 @@ form div:has(input[type="checkbox"]) {
     flex-wrap: wrap;
     gap: 16px;
     padding: 14px;
-    background-color: #fffdf6;
-    border: 1px solid #ebdcb9;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-blue);
     border-radius: 10px;
 }
 
@@ -98,7 +108,7 @@ form div:has(input[type="radio"]) input,
 form div:has(input[type="checkbox"]) input {
     width: auto;
     margin: 0;
-    accent-color: #e67e22;
+    accent-color: var(--accent-blue);
     cursor: pointer;
 }
 
@@ -139,34 +149,34 @@ body > button {
 }
 
 button, .btn-submit {
-    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-blue) 100%);
     color: #ffffff;
     border: none;
-    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+    box-shadow: 0 4px 12px rgba(10, 75, 147, 0.2);
 }
 
 button:hover, .btn-submit:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3);
+    box-shadow: 0 6px 16px rgba(10, 75, 147, 0.3);
 }
 
 form div:last-of-type a,
 .container-buttons a,
 body > button {
     background-color: #ffffff;
-    color: #e67e22;
-    border: 2px solid #ebdcb9;
+    color: var(--primary-blue);
+    border: 2px solid var(--border-blue);
 }
 
 form div:last-of-type a:hover,
 .container-buttons a:hover,
 body > button:hover {
-    background-color: #fffdf9;
-    border-color: #e67e22;
+    background-color: var(--light-blue-bg);
+    border-color: var(--primary-blue);
 }
 
 body > button a {
-    color: #e67e22 !important;
+    color: var(--primary-blue) !important;
     text-decoration: none;
     display: block;
     width: 100%;
@@ -176,11 +186,11 @@ body > button a {
 
 table {
     width: 100%;
-    max-width: 850px;
+    max-width: 80vw;
     border-collapse: separate;
     border-spacing: 0;
     background-color: #ffffff;
-    border: 2px solid #ebdcb9;
+    border: 2px solid var(--border-blue);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
@@ -188,21 +198,27 @@ table {
 }
 
 th {
-    background-color: #fff9eb;
-    color: #e67e22;
+    background-color: var(--ice-blue);
+    color: var(--primary-blue);
     font-weight: 700;
     font-size: 0.9rem;
     padding: 16px;
-    text-align: left;
-    border-bottom: 2px solid #ebdcb9;
+    text-align: center;
+    border-bottom: 2px solid var(--border-blue);
 }
-
+li{
+    list-style-type: circle;
+}
+.nonCenter{
+    text-align: left; 0;;
+}
 td {
     padding: 14px 16px;
-    border-bottom: 1px solid #f5ebd5;
-    color: #2c3e50;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--text-dark);
     font-size: 0.95rem;
     vertical-align: middle;
+    text-align: center;
 }
 
 tr:last-child td {
@@ -210,7 +226,7 @@ tr:last-child td {
 }
 
 tr:hover td {
-    background-color: #fffdf9;
+    background-color: #f8fafc;
 }
 
 td img {
@@ -219,7 +235,7 @@ td img {
     height: 46px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid #ebdcb9;
+    border: 1px solid var(--border-blue);
 }
 
 .succes {
@@ -232,6 +248,16 @@ td img {
     font-size: 0.95rem;
     border: 1px solid #a9dfbf;
 }
+.echec {
+    background-color: #fee2e2; 
+    color: #991b1b;          
+    padding: 14px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    border: 1px solid #fca5a5; 
+}
 
 .error-msg {
     color: #e74c3c;
@@ -241,38 +267,35 @@ td img {
 }
 
 p {
-    color: #7f8c8d;
+    color: var(--text-muted);
     font-style: italic;
     font-size: 1rem;
     text-align: center;
 }
+
 #propositionIndice {
-    color: #7f8c8d;
+    color: var(--text-muted);
     font-style: italic;
     font-size: 0.8rem;
     text-align: left;
     margin-bottom: 5px;
     margin-top: 5px;
-
 }
-
 
 input:disabled, 
 textarea:disabled, 
 button:disabled {
-    background-color: #f2f2f2 !important;
-    border-color: #dddddd !important;
-    color: #95a5a6 !important;
+    background-color: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
     cursor: not-allowed !important;
     opacity: 0.6;
-    box-shadow: none !important; /* Supprime les ombres sur le bouton orange */
-    transform: none !important;  /* Empêche l'effet de survol/animation */
+    box-shadow: none !important;
+    transform: none !important;
 }
 
 
 @media screen and (max-width: 600px) {
-    
-    /* 1. Ajustement global de l'espace de la page */
     body {
         padding: 30px 12px;
     }
@@ -282,14 +305,11 @@ button:disabled {
         margin-bottom: 25px;
     }
 
-    /* 2. Redimensionnement du formulaire */
     form {
-        padding: 24px 16px; /* Réduction du padding pour gagner de la place */
+        padding: 24px 16px;
         gap: 18px;
     }
 
-    /* Réalignement du bloc d'import audio (vu sur l'image image_ca587b.png) */
-    /* Si l'input et le bouton "Commencer" sont dans un sous-div, ils s'empileront proprement */
     form div:has(input[type="file"]) {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -300,10 +320,9 @@ button:disabled {
         width: 100%;
     }
 
-    /* 3. Transformation des boutons du bas (Retour / Valider) en ligne ou bloc */
     form div:last-of-type,
     .container-buttons {
-        flex-direction: column !important; /* Empile les boutons verticalement si l'écran est trop étroit */
+        flex-direction: column !important;
         gap: 10px;
         margin-top: 10px;
     }
@@ -317,15 +336,13 @@ button:disabled {
         flex: none;
     }
 
-    /* 4. RE-CONCEPTION DU TABLEAU POUR MOBILE (Mode "Cartes / Stacked")
-       Cette technique évite d'avoir un scroll horizontal moche et transforme chaque
-       ligne du tableau en une petite carte lisible. */
+    
     table, thead, tbody, th, td, tr {
         display: block; 
     }
 
     thead {
-        display: none; /* Cache les entêtes du tableau qui deviennent inutiles */
+        display: none;
     }
 
     table {
@@ -336,7 +353,7 @@ button:disabled {
 
     tr {
         background-color: #ffffff;
-        border: 2px solid #ebdcb9;
+        border: 2px solid var(--border-blue);
         border-radius: 12px;
         padding: 12px;
         margin-bottom: 16px;
@@ -349,26 +366,23 @@ button:disabled {
         align-items: center;
         text-align: right;
         padding: 8px 4px;
-        border-bottom: 1px dashed #f5ebd5;
+        border-bottom: 1px dashed var(--border-blue);
         font-size: 0.9rem;
     }
 
     tr:last-child td {
-        border-bottom: 1px dashed #f5ebd5; /* Uniformité */
+        border-bottom: 1px dashed var(--border-blue);
     }
 
     td:last-child {
-        border-bottom: none; /* Supprime la bordure sur le dernier élément de la carte */
+        border-bottom: none;
     }
 
-    /* Génération automatique des labels en face des données du tableau */
-    /* Note : Pour que cela fonctionne de manière optimale, tu peux ajouter un attribut data-label 
-       sur tes balises <td> dans ton HTML (Ex: <td data-label="Nom">Jean</td>) */
     td::before {
         content: attr(data-label);
         float: left;
         font-weight: 700;
-        color: #e67e22;
+        color: var(--primary-blue);
         text-transform: capitalize;
         padding-right: 10px;
     }
@@ -377,9 +391,10 @@ button:disabled {
         width: 40px;
         height: 40px;
     }
-    label{
+
+    label {
         width: 100% !important;
-        display : flex;
+        display: flex;
         justify-content: space-between;
         flex-direction: row;
     }

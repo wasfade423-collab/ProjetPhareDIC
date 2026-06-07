@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste</title>
+    <title>Liste des Projets</title>
+    <link rel="icon" type="image/webp" href="vue/logo.webp" />
     <link rel="stylesheet" href="vue/style.css">
     <style>
         button {
@@ -37,7 +38,7 @@
                     <th>Prenom</th>
                     <th>Ateliers</th>
                     <th>Date d'Ajout</th>
-                    <th>Proposion</th>
+                    <th>Proposition</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,7 +51,18 @@
                         <td><?= $numero ?></td>
                         <td><?= $line["nom"] ?></td>
                         <td><?= $line["prenom"] ?></td>
-                        <td><?= $line["ateliers"] ?></td>
+                        <td class="nonCenter">
+                            <?php
+                            $ateliers = explode(',', $line["ateliers"]);
+                            ?>
+                            <ul>
+                                <?php
+                                foreach ($ateliers as $atelier) {
+                                    echo "<li>$atelier</li>";
+                                }
+                                ?>
+                            </ul>
+                        </td>
                         <td><?= $line["dateAjout"] ?></td>
                         <td>
                             <?php

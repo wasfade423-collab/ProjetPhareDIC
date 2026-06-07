@@ -22,6 +22,12 @@ class Controller
             case "list":
                 $this->list();
                 break;
+            case "login":
+                include("vue/login.php");
+                break;
+            case "adminLogin":
+                $this->adminLogin();
+                break;
             default:
                 include("vue/form.php");
         }
@@ -112,6 +118,47 @@ class Controller
                 }
             } else {
                 include("vue/form.php");
+            }
+        }
+    }
+
+    private function adminLogin()
+    {
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+            $username = strip_tags($_POST["username"]);
+            $password = strip_tags($_POST["password"]);
+
+            $data = [];
+            $errors = [];
+
+
+
+
+            if (!isset($username) || empty($username)) {
+                $errors["username"] = "Vous devez remplir ce champ.";
+            } elseif (strlen($username) < 3) {
+                $errors["username"] = "Le Username doit avoir au moins 3 carcatères.";
+            } else {
+                $data["username"] = $username;
+            }
+
+            if (!isset($password) || empty($password)) {
+                $errors["password"] = "Vous devez remplir ce champ.";
+            } elseif (strlen($password) < 3) {
+                $errors["password"] = "Le Password doit avoir au moins 3 carcatères.";
+            } else {
+                $data["password"] = $password;
+            }
+
+            if (empty($errors)) {
+                if ($this->model->isAdmin($data)) {
+                    $this->list();
+                } else {
+                    $validat = false;
+                    include("vue/login.php");
+                }
+            } else {
+                include("vue/login.php");
             }
         }
     }
